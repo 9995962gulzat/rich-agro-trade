@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rich Agro Trade · Kazakhstan Grain Exporter</title>
+<meta name="description" content="Rich Agro Trade — Kazakhstan agricultural commodities exporter. Wheat, barley, lentils, chickpeas. FCA, CPT, CIF, FOB.">
+<meta property="og:title" content="Rich Agro Trade · Kazakhstan Grain Exporter">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --gold: #C9A84C;
+  --gold-light: #E8C96A;
+  --gold-pale: #F5E9C8;
+  --green-deep: #1B3A2D;
+  --green-mid: #2D5C42;
+  --green-light: #3D7A58;
+  --cream: #F9F4E8;
+  --earth: #8B6914;
+  --text-dark: #1A1A0F;
+  --text-mid: #3A3A2A;
+  --text-muted: #6B6B55;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Jost',sans-serif;font-weight:300;background:var(--cream);color:var(--text-dark);overflow-x:hidden}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;height:70px;background:var(--green-deep);z-index:100;display:flex;align-items:center;justify-content:space-between;padding:0 2.5rem;border-bottom:1px solid rgba(201,168,76,0.2)}
+.nav-logo{display:flex;align-items:center;gap:10px;cursor:pointer}
+.nav-links{display:flex;gap:2rem}
+.nav-links a{color:rgba(255,255,255,0.75);text-decoration:none;font-family:'Jost',sans-serif;font-weight:400;font-size:0.82rem;letter-spacing:0.12em;text-transform:uppercase;padding:4px 0;border-bottom:2px solid transparent;transition:all 0.25s}
+.nav-links a:hover,.nav-links a.active{color:var(--gold);border-bottom-color:var(--gold)}
+
+/* PAGES */
+.page{display:none;min-height:100vh;padding-top:70px}
+.page.active{display:block}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+.fade-up{animation:fadeUp 0.7s ease forwards}
+.d1{animation-delay:0s}.d2{animation-delay:0.15s}.d3{animation-delay:0.3s}.d4{animation-delay:0.45s}
+
+/* SECTION TAG */
+.section-tag{display:inline-block;font-family:'Jost',sans-serif;font-weight:400;font-size:0.72rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);border:1px solid rgba(201,168,76,0.4);padding:4px 14px;border-radius:20px;margin-bottom:1.2rem}
+
+/* DIVIDER */
+.gold-divider{height:1px;background:linear-gradient(90deg,transparent,#C9A84C,transparent);margin:3rem auto;max-width:600px;border:none}
+
+/* ========== HOME PAGE ========== */
+.hero{position:relative;background:linear-gradient(135deg,#1B3A2D 0%,#1A3020 100%);min-height:calc(100vh - 70px);display:flex;align-items:center;overflow:hidden;padding:4rem 2.5rem}
+.hero-grain{position:absolute;inset:0;opacity:0.04;pointer-events:none}
+.hero-deco{position:absolute;right:0;top:50%;transform:translateY(-50%);width:55%;opacity:0.06;pointer-events:none}
+.hero-content{position:relative;z-index:2;max-width:580px}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--gold);padding:6px 18px;border-radius:30px;margin-bottom:1.8rem;font-size:0.78rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--gold-light)}
+.hero h1{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(2.8rem,5vw,4.5rem);line-height:1.08;color:#fff;margin-bottom:1.4rem}
+.hero h1 em{font-style:normal;color:var(--gold)}
+.hero-sub{color:rgba(255,255,255,0.72);font-size:1rem;line-height:1.65;max-width:480px;margin-bottom:2.2rem}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:3rem}
+.btn-gold{background:var(--gold);color:var(--green-deep);border:none;padding:13px 30px;font-family:'Jost',sans-serif;font-weight:500;font-size:0.85rem;letter-spacing:0.08em;cursor:pointer;transition:background 0.2s;text-decoration:none;display:inline-block}
+.btn-gold:hover{background:var(--gold-light)}
+.btn-outline{background:transparent;color:var(--gold);border:1.5px solid var(--gold);padding:13px 30px;font-family:'Jost',sans-serif;font-weight:500;font-size:0.85rem;letter-spacing:0.08em;cursor:pointer;transition:all 0.2s;text-decoration:none;display:inline-block}
+.btn-outline:hover{background:rgba(201,168,76,0.1)}
+.hero-stats{display:flex;gap:2.5rem;flex-wrap:wrap}
+.hero-stat{border-left:2px solid var(--gold);padding-left:1rem}
+.hero-stat strong{display:block;font-family:'Cormorant Garamond',serif;font-size:1.5rem;color:var(--gold);font-weight:600}
+.hero-stat span{font-size:0.78rem;color:rgba(255,255,255,0.55);letter-spacing:0.05em}
+
+/* ABOUT SECTION */
+.about-section{padding:6rem 2.5rem;background:var(--cream)}
+.about-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+.about-text h2{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:2.8rem;line-height:1.15;color:var(--green-deep);margin-bottom:1.4rem}
+.about-text p{color:var(--text-mid);line-height:1.75;margin-bottom:2rem}
+.value-item{border-left:3px solid var(--gold);padding:0.6rem 0 0.6rem 1.2rem;margin-bottom:1rem}
+.value-item strong{display:block;font-weight:500;font-size:0.95rem;color:var(--text-dark)}
+.value-item span{font-size:0.85rem;color:var(--text-muted)}
+
+/* ========== PRODUCTS PAGE ========== */
+.products-header{background:var(--green-deep);padding:4rem 2.5rem 3rem;text-align:center}
+.products-header h1{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:3rem;color:#fff;margin-bottom:0.8rem}
+.products-header p{color:rgba(255,255,255,0.65);font-size:0.95rem;max-width:520px;margin:0 auto}
+.product-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:#e0d8c8;padding:2px}
+.product-card{background:var(--cream);padding:2rem;transition:background 0.2s;position:relative}
+.product-card:hover{background:#fff}
+.product-icon{width:64px;height:64px;background:var(--green-deep);display:flex;align-items:center;justify-content:center;margin-bottom:1.4rem;border-radius:2px}
+.product-name{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:1.6rem;color:var(--green-deep);margin-bottom:0.2rem}
+.product-latin{font-style:italic;font-size:0.8rem;color:var(--text-muted);margin-bottom:1.2rem}
+.spec-table{width:100%;border-collapse:collapse;margin-bottom:1.2rem}
+.spec-table tr{border-bottom:1px solid rgba(0,0,0,0.06)}
+.spec-table td{padding:5px 0;font-size:0.8rem;vertical-align:top}
+.spec-table td:first-child{color:var(--text-muted);width:48%;padding-right:8px}
+.spec-table td:last-child{color:var(--text-dark);font-weight:400}
+.volume-bar{background:var(--green-deep);color:var(--gold);font-size:0.78rem;padding:7px 14px;margin-bottom:1rem;display:flex;align-items:center;gap:8px;font-weight:400}
+.volume-bar::before{content:'';display:inline-block;width:6px;height:6px;background:var(--gold);border-radius:50%;flex-shrink:0}
+.inco-tags{display:flex;gap:6px;flex-wrap:wrap}
+.inco-tag{font-size:0.72rem;border:1px solid rgba(201,168,76,0.5);color:var(--earth);padding:3px 10px;letter-spacing:0.06em}
+
+/* QUALITY SECTION */
+.quality-section{background:var(--green-deep);padding:4rem 2.5rem}
+.quality-section h2{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:2.2rem;color:#fff;text-align:center;margin-bottom:0.6rem}
+.quality-section p{text-align:center;color:rgba(255,255,255,0.6);margin-bottom:2.5rem;font-size:0.9rem}
+.quality-grid{max-width:900px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem}
+.quality-card{border:1px solid rgba(201,168,76,0.25);padding:1.5rem;text-align:center}
+.quality-card strong{display:block;font-family:'Cormorant Garamond',serif;font-size:1.5rem;color:var(--gold);margin-bottom:0.5rem}
+.quality-card p{font-size:0.82rem;color:rgba(255,255,255,0.6);text-align:center;margin:0;line-height:1.5}
+
+/* PACKAGING */
+.pack-section{padding:3rem 2.5rem;text-align:center;background:var(--cream)}
+.pack-section h3{font-family:'Cormorant Garamond',serif;font-size:1.6rem;color:var(--green-deep);margin-bottom:1rem}
+.pack-tags{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+.pack-tag{border:1.5px solid var(--gold);color:var(--earth);padding:8px 22px;font-size:0.82rem;letter-spacing:0.08em}
+
+/* ========== GEOGRAPHY PAGE ========== */
+.geo-header{background:var(--green-deep);padding:4rem 2.5rem 3rem;text-align:center}
+.geo-header h1{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:3rem;color:#fff;margin-bottom:0.8rem}
+.geo-header p{color:rgba(255,255,255,0.65);font-size:0.95rem}
+.map-container{background:#0F2318;position:relative;overflow:hidden}
+#world-map{width:100%;display:block}
+.map-loading{display:flex;align-items:center;justify-content:center;height:420px;color:rgba(255,255,255,0.4);font-size:0.9rem;letter-spacing:0.1em}
+.country-chips{padding:2rem 2.5rem;display:flex;flex-wrap:wrap;gap:10px;background:var(--green-deep);justify-content:center}
+.country-chip{display:flex;align-items:center;gap:8px;border:1px solid var(--gold);color:var(--gold);padding:6px 16px;font-size:0.8rem;letter-spacing:0.05em;border-radius:2px}
+.incoterms-section{padding:4rem 2.5rem;background:var(--cream)}
+.incoterms-section h2{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:2.4rem;color:var(--green-deep);text-align:center;margin-bottom:0.5rem}
+.incoterms-section>p{text-align:center;color:var(--text-muted);margin-bottom:2.5rem;font-size:0.9rem}
+.incoterms-grid{max-width:900px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem}
+.inco-card{border-left:3px solid var(--gold);padding:1.4rem 1.2rem;background:#fff}
+.inco-card .term{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:1.8rem;color:var(--green-deep);margin-bottom:0.2rem}
+.inco-card .term-full{font-size:0.78rem;color:var(--gold);letter-spacing:0.05em;text-transform:uppercase;margin-bottom:0.6rem}
+.inco-card .term-desc{font-size:0.83rem;color:var(--text-muted);line-height:1.5}
+
+/* ========== CONTACT PAGE ========== */
+.contact-page{background:var(--green-deep);min-height:calc(100vh - 70px);display:flex}
+.contact-left{flex:1;padding:4rem 3rem;display:flex;flex-direction:column;justify-content:center;border-right:1px solid rgba(201,168,76,0.15)}
+.contact-right{width:380px;padding:4rem 2.5rem;background:rgba(0,0,0,0.15);display:flex;flex-direction:column;justify-content:center}
+.contact-headline{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:3rem;color:#fff;margin:1.4rem 0 0.6rem}
+.contact-sub{color:rgba(255,255,255,0.55);font-size:0.9rem;margin-bottom:2rem;line-height:1.6}
+.contact-item{display:flex;align-items:flex-start;gap:1rem;margin-bottom:1.4rem}
+.contact-item-icon{width:36px;height:36px;border:1px solid rgba(201,168,76,0.3);display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px}
+.contact-item-body strong{display:block;font-size:0.78rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--gold);margin-bottom:3px}
+.contact-item-body span{color:rgba(255,255,255,0.8);font-size:0.92rem}
+.contact-divider{height:1px;background:rgba(201,168,76,0.2);margin:1.8rem 0}
+.btn-whatsapp{display:inline-flex;align-items:center;gap:10px;background:#25D366;color:#fff;text-decoration:none;padding:14px 28px;font-family:'Jost',sans-serif;font-weight:500;font-size:0.9rem;letter-spacing:0.05em;transition:background 0.2s;border-radius:2px}
+.btn-whatsapp:hover{background:#1ebe5c}
+.supply-list{margin-bottom:2rem}
+.supply-list h3{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:1.4rem;color:#fff;margin-bottom:1.2rem}
+.supply-item{border-left:2px solid var(--gold);padding:6px 0 6px 1rem;margin-bottom:8px;color:rgba(255,255,255,0.8);font-size:0.88rem}
+.inco-block h4{font-size:0.72rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--gold);margin-bottom:0.8rem}
+.inco-block-tags{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:1.5rem}
+.inco-block-tag{border:1px solid rgba(201,168,76,0.4);color:var(--gold-light);padding:5px 14px;font-size:0.78rem;font-family:'Cormorant Garamond',serif;font-weight:600;font-size:1rem}
+.docs-block{border:1px solid rgba(201,168,76,0.2);padding:1rem 1.2rem}
+.docs-block p{font-size:0.8rem;color:rgba(255,255,255,0.5);line-height:1.6}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .nav-links{display:none}
+  .hero{padding:3rem 1.5rem}
+  .hero-deco{width:80%;opacity:0.04}
+  .about-inner{grid-template-columns:1fr;gap:2.5rem}
+  .product-grid{grid-template-columns:1fr}
+  .quality-grid{grid-template-columns:1fr 1fr}
+  .incoterms-grid{grid-template-columns:1fr 1fr}
+  .contact-page{flex-direction:column}
+  .contact-right{width:100%;border-top:1px solid rgba(201,168,76,0.15)}
+  .contact-left{padding:3rem 1.5rem}
+  .contact-right{padding:2rem 1.5rem}
+  .hero-stats{gap:1.5rem}
+  .about-section{padding:3rem 1.5rem}
+  .products-header,.geo-header,.quality-section,.incoterms-section,.pack-section{padding-left:1.5rem;padding-right:1.5rem}
+  .country-chips{padding:1.5rem}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo" onclick="showPage('home')">
+    <svg width="140" height="42" viewBox="0 0 140 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Globe -->
+      <circle cx="20" cy="21" r="13" stroke="#C9A84C" stroke-width="1.2" fill="none"/>
+      <ellipse cx="20" cy="21" rx="6.5" ry="13" stroke="#C9A84C" stroke-width="0.8" fill="none"/>
+      <line x1="7" y1="21" x2="33" y2="21" stroke="#C9A84C" stroke-width="0.8"/>
+      <line x1="8.5" y1="15" x2="31.5" y2="15" stroke="#C9A84C" stroke-width="0.6"/>
+      <line x1="8.5" y1="27" x2="31.5" y2="27" stroke="#C9A84C" stroke-width="0.6"/>
+      <!-- Wheat left -->
+      <line x1="38" y1="32" x2="38" y2="12" stroke="#C9A84C" stroke-width="1.2"/>
+      <ellipse cx="38" cy="26" rx="3" ry="2" fill="#C9A84C" transform="rotate(-20 38 26)"/>
+      <ellipse cx="38" cy="21" rx="3" ry="2" fill="#C9A84C" transform="rotate(-15 38 21)"/>
+      <ellipse cx="38" cy="16" rx="2.5" ry="1.8" fill="#C9A84C" transform="rotate(-5 38 16)"/>
+      <!-- Wheat right -->
+      <line x1="44" y1="32" x2="44" y2="12" stroke="#C9A84C" stroke-width="1.2"/>
+      <ellipse cx="44" cy="26" rx="3" ry="2" fill="#C9A84C" transform="rotate(20 44 26)"/>
+      <ellipse cx="44" cy="21" rx="3" ry="2" fill="#C9A84C" transform="rotate(15 44 21)"/>
+      <ellipse cx="44" cy="16" rx="2.5" ry="1.8" fill="#C9A84C" transform="rotate(5 44 16)"/>
+      <!-- Wordmark -->
+      <text x="54" y="26" font-family="Cormorant Garamond, Georgia, serif" font-size="13" font-weight="600" fill="#C9A84C" letter-spacing="0.5">RichAgroTrade</text>
+    </svg>
+  </div>
+  <div class="nav-links">
+    <a href="#" class="active" onclick="showPage('home');return false">Home</a>
+    <a href="#" onclick="showPage('products');return false">Products</a>
+    <a href="#" onclick="showPage('geography');return false">Geography</a>
+    <a href="#" onclick="showPage('contact');return false">Contact</a>
+  </div>
+</nav>
+
+<!-- ========== HOME PAGE ========== -->
+<div id="page-home" class="page active">
+
+  <!-- Hero -->
+  <section class="hero">
+    <!-- Grain texture via SVG filter -->
+    <svg class="hero-grain" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+      <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+      <rect width="100%" height="100%" filter="url(#grain)"/>
+    </svg>
+    <!-- Decorative globe + wheat pattern -->
+    <svg class="hero-deco" viewBox="0 0 500 500" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="250" cy="250" r="220" stroke="white" stroke-width="1"/>
+      <ellipse cx="250" cy="250" rx="110" ry="220" stroke="white" stroke-width="0.8"/>
+      <ellipse cx="250" cy="250" rx="55" ry="220" stroke="white" stroke-width="0.6"/>
+      <line x1="30" y1="250" x2="470" y2="250" stroke="white" stroke-width="0.8"/>
+      <line x1="40" y1="180" x2="460" y2="180" stroke="white" stroke-width="0.5"/>
+      <line x1="40" y1="320" x2="460" y2="320" stroke="white" stroke-width="0.5"/>
+      <line x1="60" y1="130" x2="440" y2="130" stroke="white" stroke-width="0.4"/>
+      <line x1="60" y1="370" x2="440" y2="370" stroke="white" stroke-width="0.4"/>
+      <!-- wheat -->
+      <line x1="380" y1="460" x2="380" y2="320" stroke="white" stroke-width="2"/>
+      <ellipse cx="380" cy="400" rx="14" ry="8" fill="white" transform="rotate(-20 380 400)"/>
+      <ellipse cx="380" cy="375" rx="14" ry="8" fill="white" transform="rotate(-10 380 375)"/>
+      <ellipse cx="380" cy="350" rx="12" ry="7" fill="white" transform="rotate(5 380 350)"/>
+      <line x1="410" y1="460" x2="410" y2="320" stroke="white" stroke-width="2"/>
+      <ellipse cx="410" cy="400" rx="14" ry="8" fill="white" transform="rotate(20 410 400)"/>
+      <ellipse cx="410" cy="375" rx="14" ry="8" fill="white" transform="rotate(10 410 375)"/>
+      <ellipse cx="410" cy="350" rx="12" ry="7" fill="white" transform="rotate(-5 410 350)"/>
+    </svg>
+
+    <div class="hero-content">
+      <div class="hero-badge fade-up d1">🌾 Kazakhstan · Agricultural Commodities Exporter</div>
+      <h1 class="fade-up d2">From the <em>Heartland of Eurasia</em> to the World</h1>
+      <p class="hero-sub fade-up d3">Rich Agro Trade exports premium grains, oilseeds, and pulses directly from Kazakhstan's fertile steppes to international markets with full documentation and flexible Incoterms.</p>
+      <div class="hero-btns fade-up d4">
+        <a class="btn-gold" href="#" onclick="showPage('products');return false">View Our Products</a>
+        <a class="btn-outline" href="#" onclick="showPage('contact');return false">Get In Touch</a>
+      </div>
+      <div class="hero-stats fade-up d4">
+        <div class="hero-stat"><strong>6+</strong><span>Commodities</span></div>
+        <div class="hero-stat"><strong>15+</strong><span>Export Markets</span></div>
+        <div class="hero-stat"><strong>FCA · CPT · CIF · FOB</strong><span>Incoterms 2020</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section class="about-section">
+    <div class="about-inner">
+      <div class="about-text">
+        <span class="section-tag">About Us</span>
+        <h2>Kazakhstan's Agricultural Heart — Global Reach</h2>
+        <p>Rich Agro Trade (ТОО) is a Kazakhstan-based agricultural commodities trading company specializing in the export of grains, oilseeds, and pulses. We connect the vast fertile steppes of Kazakhstan with importers, traders, and procurement managers across Europe, Central Asia, and China.</p>
+        <p>Every shipment is backed by full documentation — phytosanitary certificates, certificates of origin CT-KZ, and independent SGS quality inspection — ensuring compliance with the highest international standards.</p>
+        <div class="value-item">
+          <strong>Quality Assurance</strong>
+          <span>Independent SGS inspection, GOST-compliant testing, phytosanitary certification on every shipment</span>
+        </div>
+        <div class="value-item">
+          <strong>Flexible Delivery Terms</strong>
+          <span>FCA, CPT, CIF, FOB — we adapt to your logistics requirements and destination port</span>
+        </div>
+        <div class="value-item">
+          <strong>Consistent Supply</strong>
+          <span>Reliable volumes from 3,000 MT to 100,000 MT per year per commodity, secured through long-term farming partnerships</span>
+        </div>
+      </div>
+      <!-- Kazakhstan steppe SVG illustration -->
+      <div>
+        <svg viewBox="0 0 480 380" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:480px;display:block">
+          <!-- Sky gradient -->
+          <defs>
+            <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#1B3A2D"/>
+              <stop offset="100%" stop-color="#2D5C42"/>
+            </linearGradient>
+            <linearGradient id="groundGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#3D7A58"/>
+              <stop offset="100%" stop-color="#2D5C42"/>
+            </linearGradient>
+            <linearGradient id="goldGlow" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#C9A84C" stop-opacity="0"/>
+              <stop offset="50%" stop-color="#E8C96A" stop-opacity="0.8"/>
+              <stop offset="100%" stop-color="#C9A84C" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <!-- Sky -->
+          <rect width="480" height="380" fill="url(#skyGrad)"/>
+          <!-- Stars -->
+          <circle cx="60" cy="40" r="1.5" fill="#E8C96A" opacity="0.8"/>
+          <circle cx="120" cy="25" r="1" fill="white" opacity="0.6"/>
+          <circle cx="200" cy="55" r="1.5" fill="#E8C96A" opacity="0.7"/>
+          <circle cx="300" cy="30" r="1" fill="white" opacity="0.5"/>
+          <circle cx="380" cy="50" r="2" fill="#E8C96A" opacity="0.9"/>
+          <circle cx="430" cy="20" r="1" fill="white" opacity="0.6"/>
+          <circle cx="450" cy="70" r="1.5" fill="#E8C96A" opacity="0.7"/>
+          <circle cx="160" cy="15" r="1" fill="white" opacity="0.5"/>
+          <!-- Horizon glow -->
+          <rect x="0" y="195" width="480" height="10" fill="url(#goldGlow)" opacity="0.4"/>
+          <!-- Ground -->
+          <rect x="0" y="200" width="480" height="180" fill="url(#groundGrad)"/>
+          <!-- Wheat stalks -->
+          <g opacity="0.9">
+            <!-- Row 1 -->
+            <line x1="20" y1="280" x2="20" y2="210" stroke="#C9A84C" stroke-width="1.5"/>
+            <ellipse cx="20" cy="228" rx="5" ry="3" fill="#C9A84C" transform="rotate(-10 20 228)"/>
+            <ellipse cx="20" cy="220" rx="4" ry="2.5" fill="#C9A84C" transform="rotate(-5 20 220)"/>
+            <line x1="40" y1="290" x2="40" y2="215" stroke="#C9A84C" stroke-width="1.5"/>
+            <ellipse cx="40" cy="232" rx="5" ry="3" fill="#C9A84C" transform="rotate(10 40 232)"/>
+            <ellipse cx="40" cy="223" rx="4" ry="2.5" fill="#C9A84C" transform="rotate(5 40 223)"/>
+            <line x1="60" y1="285" x2="60" y2="212" stroke="#C9A84C" stroke-width="1.5"/>
+            <ellipse cx="60" cy="229" rx="5" ry="3" fill="#C9A84C" transform="rotate(-8 60 229)"/>
+            <ellipse cx="60" cy="220" rx="4" ry="2.5" fill="#C9A84C"/>
+            <line x1="80" y1="288" x2="80" y2="214" stroke="#C9A84C" stroke-width="1.5"/>
+            <ellipse cx="80" cy="231" rx="5" ry="3" fill="#C9A84C" transform="rotate(12 80 231)"/>
+            <ellipse cx="80" cy="222" rx="4" ry="2.5" fill="#C9A84C" transform="rotate(6 80 222)"/>
+            <line x1="100" y1="282" x2="100" y2="210" stroke="#C9A84C" stroke-width="1.5"/>
+            <ellipse cx="100" cy="227" rx="5" ry="3" fill="#C9A84C" transform="rotate(-15 100 227)"/>
+            <ellipse cx="100" cy="218" rx="4" ry="2.5" fill="#C9A84C" transform="rotate(-8 100 218)"/>
+            <!-- More stalks right side -->
+            <line x1="350" y1="280" x2="350" y2="210" stroke="#C9A84C" stroke-width="1.5"/>
+            <ellipse cx="350" cy="228" rx="5" ry="3" fill="#C9A84C" transform="rotate(10 350 228)"/>
+            <ellipse cx="350" cy="219" rx="4" ry="2.5" fill="#C9A84C" transform="rotate(5 350 219)"/>
+            <line x1="370" y1="290" x2="370" y2="215" stroke="#C9A84C" stroke-width="1.5"/>
+            <ellipse cx="370" cy="232" rx="5" ry="3" fill="#C9A84C" transform="rotate(-10 370 232)"/>
+            <ellipse cx="370" cy="223" rx="4" ry="2.5" fill="#C9A84C"/>
+            <line x1="390" y1="285" x2="390" y2="212" stroke="#C9A84C" stroke-width="1.5"/>
+            <ellipse cx="390" cy="229" rx="5" ry="3" fill="#C9A84C" transform="rotate(8 390 229)"/>
+            <ellipse cx="390" cy="220" rx="4" ry="2.5" fill="#C9A84C" transform="rotate(4 390 220)"/>
+            <line x1="410" y1="288" x2="410" y2="214" stroke="#C9A84C" stroke-width="1.5"/>
+            <ellipse cx="410" cy="231" rx="5" ry="3" fill="#C9A84C" transform="rotate(-12 410 231)"/>
+            <ellipse cx="410" cy="222" rx="4" ry="2.5" fill="#C9A84C"/>
+            <line x1="430" y1="282" x2="430" y2="210" stroke="#C9A84C" stroke-width="1.5"/>
+            <ellipse cx="430" cy="227" rx="5" ry="3" fill="#C9A84C" transform="rotate(15 430 227)"/>
+            <ellipse cx="430" cy="218" rx="4" ry="2.5" fill="#C9A84C" transform="rotate(8 430 218)"/>
+            <line x1="450" y1="285" x2="450" y2="212" stroke="#C9A84C" stroke-width="1.5"/>
+            <ellipse cx="450" cy="229" rx="5" ry="3" fill="#C9A84C" transform="rotate(-6 450 229)"/>
+            <ellipse cx="450" cy="220" rx="4" ry="2.5" fill="#C9A84C"/>
+          </g>
+          <!-- Yurt silhouette -->
+          <g transform="translate(180,150)">
+            <!-- Base -->
+            <rect x="-55" y="45" width="110" height="12" fill="#1B3A2D" opacity="0.9"/>
+            <!-- Walls -->
+            <rect x="-50" y="20" width="100" height="28" fill="#1B3A2D" opacity="0.85"/>
+            <!-- Dome -->
+            <ellipse cx="0" cy="20" rx="52" ry="25" fill="#1B3A2D" opacity="0.85"/>
+            <!-- Crown ring -->
+            <ellipse cx="0" cy="4" rx="18" ry="6" fill="none" stroke="#C9A84C" stroke-width="1.5" opacity="0.7"/>
+            <!-- Door -->
+            <rect x="-12" y="26" width="24" height="22" rx="12" ry="0" fill="#C9A84C" opacity="0.25"/>
+            <!-- Lattice lines on walls -->
+            <line x1="-50" y1="20" x2="-25" y2="48" stroke="#C9A84C" stroke-width="0.6" opacity="0.4"/>
+            <line x1="-30" y1="20" x2="-5" y2="48" stroke="#C9A84C" stroke-width="0.6" opacity="0.4"/>
+            <line x1="-10" y1="20" x2="15" y2="48" stroke="#C9A84C" stroke-width="0.6" opacity="0.4"/>
+            <line x1="10" y1="20" x2="35" y2="48" stroke="#C9A84C" stroke-width="0.6" opacity="0.4"/>
+            <line x1="30" y1="20" x2="50" y2="43" stroke="#C9A84C" stroke-width="0.6" opacity="0.4"/>
+          </g>
+          <!-- Horizon mountain silhouette -->
+          <path d="M0 200 L80 160 L140 185 L200 155 L260 175 L320 150 L380 170 L440 158 L480 165 L480 200Z" fill="#1B3A2D" opacity="0.5"/>
+          <!-- Gold border frame effect -->
+          <rect x="8" y="8" width="464" height="364" fill="none" stroke="#C9A84C" stroke-width="1" opacity="0.3"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- ========== PRODUCTS PAGE ========== -->
+<div id="page-products" class="page">
+
+  <div class="products-header">
+    <span class="section-tag">Commodity Catalogue</span>
+    <h1>Our Products</h1>
+    <p>Premium agricultural commodities from Kazakhstan with full documentation, independent inspection, and flexible delivery terms.</p>
+  </div>
+
+  <div class="product-grid">
+
+    <!-- Wheat -->
+    <div class="product-card">
+      <div class="product-icon">
+        <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+          <line x1="18" y1="34" x2="18" y2="8" stroke="#C9A84C" stroke-width="1.5"/>
+          <ellipse cx="18" cy="22" rx="6" ry="3.5" fill="#C9A84C" transform="rotate(-15 18 22)"/>
+          <ellipse cx="18" cy="16" rx="6" ry="3.5" fill="#C9A84C" transform="rotate(-8 18 16)"/>
+          <ellipse cx="18" cy="11" rx="5" ry="3" fill="#C9A84C" transform="rotate(0 18 11)"/>
+          <line x1="12" y1="22" x2="18" y2="22" stroke="#C9A84C" stroke-width="1"/>
+          <line x1="11" y1="16" x2="18" y2="16" stroke="#C9A84C" stroke-width="1"/>
+          <line x1="24" y1="22" x2="18" y2="22" stroke="#C9A84C" stroke-width="1"/>
+          <line x1="25" y1="16" x2="18" y2="16" stroke="#C9A84C" stroke-width="1"/>
+        </svg>
+      </div>
+      <div class="product-name">Wheat</div>
+      <div class="product-latin">Triticum aestivum · Soft &amp; Hard</div>
+      <table class="spec-table">
+        <tr><td>Protein</td><td>11–13%</td></tr>
+        <tr><td>Moisture</td><td>max 13.5%</td></tr>
+        <tr><td>Gluten</td><td>23–28%</td></tr>
+        <tr><td>Falling Number</td><td>min 250 s</td></tr>
+        <tr><td>Test Weight</td><td>min 750 g/l</td></tr>
+      </table>
+      <div class="volume-bar">50,000 – 100,000 MT / year</div>
+      <div class="inco-tags">
+        <span class="inco-tag">FCA</span>
+        <span class="inco-tag">CPT</span>
+        <span class="inco-tag">CIF</span>
+        <span class="inco-tag">FOB</span>
+      </div>
+    </div>
+
+    <!-- Barley -->
+    <div class="product-card">
+      <div class="product-icon">
+        <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+          <line x1="18" y1="34" x2="18" y2="6" stroke="#C9A84C" stroke-width="1.5"/>
+          <ellipse cx="18" cy="22" rx="7" ry="3" fill="#C9A84C" transform="rotate(-20 18 22)"/>
+          <ellipse cx="18" cy="15" rx="7" ry="3" fill="#C9A84C" transform="rotate(-12 18 15)"/>
+          <ellipse cx="18" cy="9" rx="6" ry="2.5" fill="#C9A84C" transform="rotate(-5 18 9)"/>
+          <!-- Beard lines -->
+          <line x1="18" y1="6" x2="12" y2="2" stroke="#C9A84C" stroke-width="0.8"/>
+          <line x1="18" y1="6" x2="18" y2="1" stroke="#C9A84C" stroke-width="0.8"/>
+          <line x1="18" y1="6" x2="24" y2="2" stroke="#C9A84C" stroke-width="0.8"/>
+        </svg>
+      </div>
+      <div class="product-name">Barley</div>
+      <div class="product-latin">Hordeum vulgare · Feed &amp; Malting</div>
+      <table class="spec-table">
+        <tr><td>Protein</td><td>10–12%</td></tr>
+        <tr><td>Moisture</td><td>max 14%</td></tr>
+        <tr><td>Germination</td><td>min 95%</td></tr>
+        <tr><td>Admixture</td><td>max 2%</td></tr>
+        <tr><td>Test Weight</td><td>min 620 g/l</td></tr>
+      </table>
+      <div class="volume-bar">20,000 – 60,000 MT / year</div>
+      <div class="inco-tags">
+        <span class="inco-tag">FCA</span>
+        <span class="inco-tag">CPT</span>
+        <span class="inco-tag">CIF</span>
+        <span class="inco-tag">FOB</span>
+      </div>
+    </div>
+
+    <!-- Flaxseed -->
+    <div class="product-card">
+      <div class="product-icon">
+        <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+          <!-- Flax flower/seed pods -->
+          <circle cx="18" cy="10" r="4" fill="none" stroke="#C9A84C" stroke-width="1.2"/>
+          <circle cx="18" cy="10" r="2" fill="#C9A84C"/>
+          <line x1="18" y1="14" x2="18" y2="32" stroke="#C9A84C" stroke-width="1.5"/>
+          <line x1="18" y1="20" x2="12" y2="25" stroke="#C9A84C" stroke-width="1"/>
+          <line x1="18" y1="20" x2="24" y2="25" stroke="#C9A84C" stroke-width="1"/>
+          <circle cx="12" cy="25" r="2.5" fill="#C9A84C" opacity="0.7"/>
+          <circle cx="24" cy="25" r="2.5" fill="#C9A84C" opacity="0.7"/>
+        </svg>
+      </div>
+      <div class="product-name">Flaxseed</div>
+      <div class="product-latin">Linum usitatissimum · Brown &amp; Yellow</div>
+      <table class="spec-table">
+        <tr><td>Oil Content</td><td>min 38%</td></tr>
+        <tr><td>Moisture</td><td>max 9%</td></tr>
+        <tr><td>Admixture</td><td>max 2%</td></tr>
+        <tr><td>ALA (Omega-3)</td><td>~57%</td></tr>
+        <tr><td>Origin</td><td>North Kazakhstan</td></tr>
+      </table>
+      <div class="volume-bar">5,000 – 20,000 MT / year</div>
+      <div class="inco-tags">
+        <span class="inco-tag">FCA</span>
+        <span class="inco-tag">CPT</span>
+        <span class="inco-tag">CIF</span>
+      </div>
+    </div>
+
+    <!-- Chickpeas -->
+    <div class="product-card">
+      <div class="product-icon">
+        <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+          <!-- Pod -->
+          <path d="M8 22 Q10 12 18 10 Q26 12 28 22 Q26 30 18 30 Q10 30 8 22Z" fill="none" stroke="#C9A84C" stroke-width="1.2"/>
+          <!-- Seeds inside -->
+          <circle cx="14" cy="21" r="4" fill="#C9A84C" opacity="0.8"/>
+          <circle cx="22" cy="21" r="4" fill="#C9A84C" opacity="0.8"/>
+          <!-- Stem -->
+          <line x1="18" y1="10" x2="18" y2="6" stroke="#C9A84C" stroke-width="1.2"/>
+          <line x1="18" y1="7" x2="14" y2="4" stroke="#C9A84C" stroke-width="1"/>
+        </svg>
+      </div>
+      <div class="product-name">Chickpeas</div>
+      <div class="product-latin">Cicer arietinum · Desi &amp; Kabuli</div>
+      <table class="spec-table">
+        <tr><td>Protein</td><td>20–22%</td></tr>
+        <tr><td>Moisture</td><td>max 13%</td></tr>
+        <tr><td>Size (Kabuli)</td><td>7 / 8 / 9 mm</td></tr>
+        <tr><td>Admixture</td><td>max 1%</td></tr>
+        <tr><td>Splits</td><td>max 2%</td></tr>
+      </table>
+      <div class="volume-bar">5,000 – 15,000 MT / year</div>
+      <div class="inco-tags">
+        <span class="inco-tag">FCA</span>
+        <span class="inco-tag">CPT</span>
+        <span class="inco-tag">CIF</span>
+      </div>
+    </div>
+
+    <!-- Lentils -->
+    <div class="product-card">
+      <div class="product-icon">
+        <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+          <!-- Lentil seeds (flat disc shapes) -->
+          <ellipse cx="18" cy="14" rx="7" ry="4" fill="#C9A84C" opacity="0.9"/>
+          <ellipse cx="18" cy="14" rx="7" ry="4" fill="none" stroke="#C9A84C" stroke-width="0.8"/>
+          <ellipse cx="12" cy="23" rx="6" ry="3.5" fill="#C9A84C" opacity="0.7"/>
+          <ellipse cx="24" cy="23" rx="6" ry="3.5" fill="#C9A84C" opacity="0.7"/>
+          <line x1="18" y1="10" x2="18" y2="5" stroke="#C9A84C" stroke-width="1.2"/>
+          <line x1="18" y1="6" x2="14" y2="3" stroke="#C9A84C" stroke-width="0.8"/>
+          <line x1="18" y1="6" x2="22" y2="3" stroke="#C9A84C" stroke-width="0.8"/>
+        </svg>
+      </div>
+      <div class="product-name">Lentils</div>
+      <div class="product-latin">Lens culinaris · Red, Green, Brown</div>
+      <table class="spec-table">
+        <tr><td>Protein</td><td>24–26%</td></tr>
+        <tr><td>Moisture</td><td>max 13%</td></tr>
+        <tr><td>Size</td><td>4 / 6 / 8 mm</td></tr>
+        <tr><td>Admixture</td><td>max 1%</td></tr>
+        <tr><td>Damaged</td><td>max 1.5%</td></tr>
+      </table>
+      <div class="volume-bar">3,000 – 10,000 MT / year</div>
+      <div class="inco-tags">
+        <span class="inco-tag">FCA</span>
+        <span class="inco-tag">CPT</span>
+        <span class="inco-tag">CIF</span>
+      </div>
+    </div>
+
+    <!-- Other -->
+    <div class="product-card">
+      <div class="product-icon">
+        <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+          <!-- Sunflower head -->
+          <circle cx="18" cy="18" r="6" fill="#C9A84C" opacity="0.9"/>
+          <circle cx="18" cy="18" r="3" fill="#1B3A2D"/>
+          <!-- Petals -->
+          <ellipse cx="18" cy="8" rx="2" ry="4" fill="#C9A84C" opacity="0.6"/>
+          <ellipse cx="18" cy="28" rx="2" ry="4" fill="#C9A84C" opacity="0.6"/>
+          <ellipse cx="8" cy="18" rx="4" ry="2" fill="#C9A84C" opacity="0.6"/>
+          <ellipse cx="28" cy="18" rx="4" ry="2" fill="#C9A84C" opacity="0.6"/>
+          <ellipse cx="11" cy="11" rx="2" ry="4" fill="#C9A84C" opacity="0.5" transform="rotate(-45 11 11)"/>
+          <ellipse cx="25" cy="11" rx="2" ry="4" fill="#C9A84C" opacity="0.5" transform="rotate(45 25 11)"/>
+          <ellipse cx="11" cy="25" rx="2" ry="4" fill="#C9A84C" opacity="0.5" transform="rotate(45 11 25)"/>
+          <ellipse cx="25" cy="25" rx="2" ry="4" fill="#C9A84C" opacity="0.5" transform="rotate(-45 25 25)"/>
+        </svg>
+      </div>
+      <div class="product-name">Other Commodities</div>
+      <div class="product-latin">Sunflower · Corn · Mung Bean</div>
+      <table class="spec-table">
+        <tr><td>Sunflower Oil</td><td>min 42%</td></tr>
+        <tr><td>Corn Moisture</td><td>max 14%</td></tr>
+        <tr><td>Mung Purity</td><td>min 98%</td></tr>
+        <tr><td>Packaging</td><td>Bulk / Bags / BigBag</td></tr>
+        <tr><td>Volume</td><td>Upon request</td></tr>
+      </table>
+      <div class="volume-bar">Available upon request</div>
+      <div class="inco-tags">
+        <span class="inco-tag">FCA</span>
+        <span class="inco-tag">CPT</span>
+        <span class="inco-tag">CIF</span>
+        <span class="inco-tag">FOB</span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Packaging -->
+  <div class="pack-section">
+    <span class="section-tag">Packaging Options</span>
+    <h3>Available Packaging Formats</h3>
+    <div class="pack-tags">
+      <div class="pack-tag">Bulk</div>
+      <div class="pack-tag">50 kg Bags</div>
+      <div class="pack-tag">BigBag 1,000 kg</div>
+    </div>
+  </div>
+
+  <!-- Quality Standards -->
+  <div class="quality-section">
+    <span class="section-tag" style="color:var(--gold-light);border-color:rgba(232,201,106,0.4)">Quality Standards</span>
+    <h2>Independent Quality Assurance</h2>
+    <p>Every shipment is backed by internationally recognized documentation</p>
+    <div class="quality-grid">
+      <div class="quality-card">
+        <strong>SGS</strong>
+        <p>Independent laboratory quality inspection available on every shipment</p>
+      </div>
+      <div class="quality-card">
+        <strong>Phyto</strong>
+        <p>Phytosanitary certificates issued by Kazakhstan state authorities</p>
+      </div>
+      <div class="quality-card">
+        <strong>COO</strong>
+        <p>Certificate of Origin CT-KZ for all export shipments</p>
+      </div>
+      <div class="quality-card">
+        <strong>GOST</strong>
+        <p>Products tested against GOST and international quality standards</p>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ========== GEOGRAPHY PAGE ========== -->
+<div id="page-geography" class="page">
+
+  <div class="geo-header">
+    <span class="section-tag">Export Geography</span>
+    <h1>Delivery Geography</h1>
+    <p>Supplying markets across Europe, Central Asia, and China from Kazakhstan</p>
+  </div>
+
+  <div class="map-container">
+    <div id="map-loading" class="map-loading">Loading map…</div>
+    <svg id="world-map" style="display:none"></svg>
+  </div>
+
+  <div class="country-chips">
+    <div class="country-chip">🇩🇪 Germany</div>
+    <div class="country-chip">🇵🇱 Poland</div>
+    <div class="country-chip">🇨🇿 Czech Republic</div>
+    <div class="country-chip">🇧🇪 Belgium</div>
+    <div class="country-chip">🇳🇱 Netherlands</div>
+    <div class="country-chip">🇺🇿 Uzbekistan</div>
+    <div class="country-chip">🇹🇯 Tajikistan</div>
+    <div class="country-chip">🇹🇲 Turkmenistan</div>
+    <div class="country-chip">🇮🇷 Iran</div>
+    <div class="country-chip">🇨🇳 China</div>
+  </div>
+
+  <div class="incoterms-section">
+    <span class="section-tag">Incoterms 2020</span>
+    <h2>Delivery Terms</h2>
+    <p>We offer full flexibility in delivery terms to match your logistics chain</p>
+    <div class="incoterms-grid">
+      <div class="inco-card">
+        <div class="term">FCA</div>
+        <div class="term-full">Free Carrier</div>
+        <div class="term-desc">At seller's elevator in Kazakhstan. Buyer arranges main carriage from origin.</div>
+      </div>
+      <div class="inco-card">
+        <div class="term">CPT</div>
+        <div class="term-full">Carriage Paid To</div>
+        <div class="term-desc">We pay freight to the named destination. Risk transfers at first carrier.</div>
+      </div>
+      <div class="inco-card">
+        <div class="term">CIF</div>
+        <div class="term-full">Cost, Insurance &amp; Freight</div>
+        <div class="term-desc">We cover cost, insurance, and freight to port of destination.</div>
+      </div>
+      <div class="inco-card">
+        <div class="term">FOB</div>
+        <div class="term-full">Free On Board</div>
+        <div class="term-desc">Goods delivered on board vessel at port of shipment. Buyer covers sea freight.</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ========== CONTACT PAGE ========== -->
+<div id="page-contact" class="page">
+  <div class="contact-page">
+    <div class="contact-left">
+      <!-- Logo -->
+      <svg width="200" height="88" viewBox="0 0 200 88" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect width="200" height="88" fill="#1B3A2D"/>
+        <circle cx="40" cy="44" r="25" stroke="#C9A84C" stroke-width="1.5" fill="none"/>
+        <ellipse cx="40" cy="44" rx="12" ry="25" stroke="#C9A84C" stroke-width="1" fill="none"/>
+        <line x1="15" y1="44" x2="65" y2="44" stroke="#C9A84C" stroke-width="1"/>
+        <line x1="17" y1="33" x2="63" y2="33" stroke="#C9A84C" stroke-width="0.7"/>
+        <line x1="17" y1="55" x2="63" y2="55" stroke="#C9A84C" stroke-width="0.7"/>
+        <!-- wheat -->
+        <line x1="78" y1="70" x2="78" y2="30" stroke="#C9A84C" stroke-width="1.5"/>
+        <ellipse cx="78" cy="48" rx="8" ry="4" fill="#C9A84C" transform="rotate(-20 78 48)"/>
+        <ellipse cx="78" cy="39" rx="8" ry="4" fill="#C9A84C" transform="rotate(-12 78 39)"/>
+        <ellipse cx="78" cy="31" rx="7" ry="3.5" fill="#C9A84C" transform="rotate(-5 78 31)"/>
+        <line x1="90" y1="70" x2="90" y2="30" stroke="#C9A84C" stroke-width="1.5"/>
+        <ellipse cx="90" cy="48" rx="8" ry="4" fill="#C9A84C" transform="rotate(20 90 48)"/>
+        <ellipse cx="90" cy="39" rx="8" ry="4" fill="#C9A84C" transform="rotate(12 90 39)"/>
+        <ellipse cx="90" cy="31" rx="7" ry="3.5" fill="#C9A84C" transform="rotate(5 90 31)"/>
+        <text x="106" y="49" font-family="Cormorant Garamond, Georgia, serif" font-size="14" font-weight="600" fill="#C9A84C" letter-spacing="0.5">RichAgroTrade</text>
+        <text x="106" y="64" font-family="Jost, sans-serif" font-size="8" font-weight="300" fill="rgba(201,168,76,0.55)" letter-spacing="2">KAZAKHSTAN</text>
+      </svg>
+
+      <h2 class="contact-headline">Get in Touch</h2>
+      <p class="contact-sub">We respond to all inquiries within 24 hours. Reach us directly via WhatsApp or email for the fastest response.</p>
+
+      <div class="contact-item">
+        <div class="contact-item-icon">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <path d="M8 1a5 5 0 0 1 5 5c0 3.5-5 9-5 9S3 9.5 3 6a5 5 0 0 1 5-5z" stroke="#C9A84C" stroke-width="1.2" fill="none"/>
+            <circle cx="8" cy="6" r="1.5" stroke="#C9A84C" stroke-width="1"/>
+          </svg>
+        </div>
+        <div class="contact-item-body">
+          <strong>Country</strong>
+          <span>Republic of Kazakhstan</span>
+        </div>
+      </div>
+
+      <div class="contact-item">
+        <div class="contact-item-icon">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <path d="M2 4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V4z" stroke="#C9A84C" stroke-width="1.1" fill="none"/>
+            <path d="M2 4l6 5 6-5" stroke="#C9A84C" stroke-width="1.1"/>
+          </svg>
+        </div>
+        <div class="contact-item-body">
+          <strong>Email</strong>
+          <span>9995962@gmail.com</span>
+        </div>
+      </div>
+
+      <div class="contact-item">
+        <div class="contact-item-icon">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <path d="M3 2h2.5l1 3-1.5 1.5a8 8 0 0 0 4 4L10.5 9l3 1V12.5a1 1 0 0 1-1 1C5.5 14 2 8 2 3a1 1 0 0 1 1-1z" stroke="#C9A84C" stroke-width="1.1" fill="none"/>
+          </svg>
+        </div>
+        <div class="contact-item-body">
+          <strong>Phone / WhatsApp</strong>
+          <span>+7 702 999 5962</span>
+        </div>
+      </div>
+
+      <div class="contact-item">
+        <div class="contact-item-icon">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <rect x="2" y="3" width="12" height="10" rx="1" stroke="#C9A84C" stroke-width="1.1" fill="none"/>
+            <path d="M5 7h6M5 10h4" stroke="#C9A84C" stroke-width="1"/>
+          </svg>
+        </div>
+        <div class="contact-item-body">
+          <strong>Legal Entity</strong>
+          <span>ТОО "Rich Agro Trade" (LLP)</span>
+        </div>
+      </div>
+
+      <div class="contact-divider"></div>
+
+      <a class="btn-whatsapp" href="https://wa.me/77029995962" target="_blank" rel="noopener">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+          <path d="M10 1.5a8.5 8.5 0 0 1 7.36 12.74L19 18.5l-4.38-1.59A8.5 8.5 0 1 1 10 1.5z" fill="#fff" opacity="0.2" stroke="#fff" stroke-width="1.2"/>
+          <path d="M7 7.5c0-.5.4-1 .9-1 .3 0 .6.1.7.4l.8 1.8c.1.3 0 .6-.2.8l-.4.4c.5 1 1.4 1.9 2.4 2.4l.4-.4c.2-.2.5-.3.8-.2l1.8.8c.3.1.4.4.4.7 0 .5-.5 1-1 1C9.5 14 6 10.5 6 7.5z" fill="#fff"/>
+        </svg>
+        Chat on WhatsApp
+      </a>
+    </div>
+
+    <div class="contact-right">
+      <div class="supply-list">
+        <h3>We Supply</h3>
+        <div class="supply-item">🌾 Wheat — 50,000–100,000 MT/year</div>
+        <div class="supply-item">🌾 Barley — 20,000–60,000 MT/year</div>
+        <div class="supply-item">🌿 Flaxseed (Linseed) — 5,000–20,000 MT/year</div>
+        <div class="supply-item">🫘 Chickpeas — 5,000–15,000 MT/year</div>
+        <div class="supply-item">🫘 Lentils — 3,000–10,000 MT/year</div>
+        <div class="supply-item">🌻 Sunflower, Corn, Mung Bean — upon request</div>
+      </div>
+
+      <div class="inco-block">
+        <h4>Available Incoterms</h4>
+        <div class="inco-block-tags">
+          <div class="inco-block-tag">FCA</div>
+          <div class="inco-block-tag">CPT</div>
+          <div class="inco-block-tag">CIF</div>
+          <div class="inco-block-tag">FOB</div>
+        </div>
+      </div>
+
+      <div class="docs-block">
+        <p>
+          <strong style="color:var(--gold);display:block;margin-bottom:6px;font-size:0.78rem;letter-spacing:0.1em;text-transform:uppercase">Documents &amp; Packaging</strong>
+          SGS inspection · Phytosanitary certificate · Certificate of Origin CT-KZ · GOST compliance<br><br>
+          Packaging: Bulk · 50 kg bags · BigBag (1,000 kg)
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- D3 + TopoJSON -->
+<script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js"></script>
+
+<script>
+// SPA Navigation
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  const labels = ['home','products','geography','contact'];
+  const idx = labels.indexOf(id);
+  if (idx >= 0 && navLinks[idx]) navLinks[idx].classList.add('active');
+  window.scrollTo(0, 0);
+  if (id === 'geography' && !window._mapDrawn) {
+    drawMap();
+  }
+}
+
+// ISO numeric to alpha-3 mapping for relevant countries
+const ISO_MAP = {
+  '276': 'DEU', // Germany
+  '616': 'POL', // Poland
+  '203': 'CZE', // Czech Republic
+  '056': 'BEL', // Belgium
+  '528': 'NLD', // Netherlands
+  '860': 'UZB', // Uzbekistan
+  '762': 'TJK', // Tajikistan
+  '795': 'TKM', // Turkmenistan
+  '364': 'IRN', // Iran
+  '156': 'CHN', // China
+  '398': 'KAZ', // Kazakhstan
+};
+
+const EURO_COUNTRIES = new Set(['DEU','POL','CZE','BEL','NLD']);
+const ASIA_COUNTRIES = new Set(['UZB','TJK','TKM','IRN','CHN']);
+
+// Destination centroids [lon, lat]
+const DEST_CENTROIDS = {
+  DEU: [10.4, 51.2],
+  POL: [19.1, 51.9],
+  CZE: [15.5, 49.8],
+  BEL: [4.5, 50.5],
+  NLD: [5.3, 52.1],
+  UZB: [63.2, 41.4],
+  TJK: [71.3, 38.9],
+  TKM: [58.4, 39.8],
+  IRN: [53.7, 32.4],
+  CHN: [104.2, 35.9],
+};
+
+const KAZ_CENTROID = [67.5, 48.0];
+
+function drawMap() {
+  window._mapDrawn = true;
+  const container = document.getElementById('world-map');
+  const loading = document.getElementById('map-loading');
+
+  const W = container.parentElement.clientWidth || 900;
+  const H = Math.round(W * 0.48);
+
+  const projection = d3.geoNaturalEarth1()
+    .scale(W / 6.3)
+    .translate([W / 2, H / 2]);
+
+  const path = d3.geoPath().projection(projection);
+
+  const svg = d3.select('#world-map')
+    .attr('width', W)
+    .attr('height', H)
+    .style('display', 'block');
+
+  // Background
+  svg.append('rect').attr('width', W).attr('height', H).attr('fill', '#0F2318');
+
+  // Graticule
+  const graticule = d3.geoGraticule()();
+  svg.append('path')
+    .datum(graticule)
+    .attr('d', path)
+    .attr('fill', 'none')
+    .attr('stroke', 'rgba(255,255,255,0.04)')
+    .attr('stroke-width', 0.5);
+
+  fetch('https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json')
+    .then(r => {
+      if (!r.ok) throw new Error('Failed to load map data');
+      return r.json();
+    })
+    .then(world => {
+      loading.style.display = 'none';
+      const countries = topojson.feature(world, world.objects.countries);
+
+      // Draw countries
+      svg.selectAll('.country')
+        .data(countries.features)
+        .enter()
+        .append('path')
+        .attr('class', 'country')
+        .attr('d', path)
+        .attr('fill', d => {
+          const numId = String(d.id).padStart(3, '0');
+          const alpha = ISO_MAP[numId];
+          if (alpha === 'KAZ') return '#3D7A58';
+          if (EURO_COUNTRIES.has(alpha)) return '#2A5C8A';
+          if (ASIA_COUNTRIES.has(alpha)) return '#6B4A1A';
+          return '#1B3A2D';
+        })
+        .attr('stroke', d => {
+          const numId = String(d.id).padStart(3, '0');
+          const alpha = ISO_MAP[numId];
+          if (alpha === 'KAZ' || EURO_COUNTRIES.has(alpha) || ASIA_COUNTRIES.has(alpha)) return '#C9A84C';
+          return 'rgba(255,255,255,0.08)';
+        })
+        .attr('stroke-width', d => {
+          const numId = String(d.id).padStart(3, '0');
+          const alpha = ISO_MAP[numId];
+          return (alpha && ISO_MAP[String(d.id).padStart(3,'0')]) ? 0.8 : 0.3;
+        });
+
+      // Trade routes (Bézier from KAZ centroid)
+      const kazPx = projection(KAZ_CENTROID);
+
+      Object.entries(DEST_CENTROIDS).forEach(([code, lonlat]) => {
+        const destPx = projection(lonlat);
+        if (!destPx || !kazPx) return;
+        // Control point: midpoint pushed north
+        const mx = (kazPx[0] + destPx[0]) / 2;
+        const my = (kazPx[1] + destPx[1]) / 2 - 60;
+
+        svg.append('path')
+          .attr('d', `M${kazPx[0]},${kazPx[1]} Q${mx},${my} ${destPx[0]},${destPx[1]}`)
+          .attr('fill', 'none')
+          .attr('stroke', '#C9A84C')
+          .attr('stroke-width', 1.2)
+          .attr('stroke-dasharray', '5 4')
+          .attr('opacity', 0.65);
+      });
+
+      // Destination dots
+      Object.entries(DEST_CENTROIDS).forEach(([code, lonlat]) => {
+        const px = projection(lonlat);
+        if (!px) return;
+        const isEuro = EURO_COUNTRIES.has(code);
+        svg.append('circle')
+          .attr('cx', px[0]).attr('cy', px[1])
+          .attr('r', 4)
+          .attr('fill', isEuro ? '#6BA3D6' : '#E8C96A')
+          .attr('stroke', '#fff')
+          .attr('stroke-width', 0.8);
+      });
+
+      // Kazakhstan origin dot
+      const kazDot = projection(KAZ_CENTROID);
+      svg.append('circle')
+        .attr('cx', kazDot[0]).attr('cy', kazDot[1])
+        .attr('r', 6)
+        .attr('fill', '#3D7A58')
+        .attr('stroke', '#C9A84C')
+        .attr('stroke-width', 1.5);
+
+      // Legend
+      const lg = svg.append('g').attr('transform', `translate(16,${H - 76})`);
+      lg.append('rect').attr('width', 180).attr('height', 70).attr('rx', 2).attr('fill', 'rgba(0,0,0,0.45)');
+      const items = [
+        {color:'#3D7A58', stroke:'#C9A84C', r:5, label:'Kazakhstan (Origin)'},
+        {color:'#6BA3D6', r:4, label:'Europe destinations'},
+        {color:'#E8C96A', r:4, label:'Central Asia / China'},
+      ];
+      items.forEach((item, i) => {
+        lg.append('circle').attr('cx', 14).attr('cy', 14 + i*18).attr('r', item.r).attr('fill', item.color).attr('stroke', item.stroke||'none').attr('stroke-width', item.stroke?1:0);
+        lg.append('text').attr('x', 26).attr('y', 18 + i*18).attr('fill', 'rgba(255,255,255,0.7)').attr('font-size', '10').attr('font-family', 'Jost,sans-serif').text(item.label);
+      });
+      // Route dash
+      lg.append('line').attr('x1', 8).attr('y1', 68).attr('x2', 22).attr('y2', 68).attr('stroke','#C9A84C').attr('stroke-width',1.2).attr('stroke-dasharray','4 3');
+      lg.append('text').attr('x', 26).attr('y', 72).attr('fill', 'rgba(255,255,255,0.7)').attr('font-size','10').attr('font-family','Jost,sans-serif').text('Trade route');
+    })
+    .catch(err => {
+      loading.textContent = 'Map unavailable — please check your connection.';
+      loading.style.display = 'flex';
+    });
+}
+</script>
+
+</body>
+</html>
